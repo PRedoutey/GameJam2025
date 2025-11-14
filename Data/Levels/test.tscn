@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3 uid="uid://cussc6b20nv14"]
+
+[ext_resource type="PackedScene" uid="uid://d2q20n8khrxsw" path="res://Data/Player/Player1.tscn" id="1_7bwca"]
+[ext_resource type="PackedScene" uid="uid://dkoy5lyeb8uy" path="res://Data/Player/Player2.tscn" id="2_sod1i"]
+[ext_resource type="Script" uid="uid://dfsv4kkv00tjl" path="res://Data/Player/Player2.gd" id="3_7ft3n"]
+[ext_resource type="Script" uid="uid://d237hxtmynpqj" path="res://Data/Other/chain.gd" id="4_i1ept"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mf4mk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_37kl0"]
+size = Vector2(0.995, 1.18)
+
+[node name="World" type="Node2D"]
+
+[node name="Floor1" type="StaticBody2D" parent="."]
+position = Vector2(960, 590)
+scale = Vector2(1920, 40)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Floor1"]
+scale = Vector2(0.9999998, 1)
+mesh = SubResource("BoxMesh_mf4mk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor1"]
+scale = Vector2(0.99999964, 1)
+shape = SubResource("RectangleShape2D_37kl0")
+
+[node name="Player1" parent="." groups=["Players"] instance=ExtResource("1_7bwca")]
+position = Vector2(354, 514)
+
+[node name="Floor2" type="StaticBody2D" parent="."]
+position = Vector2(960, 1080)
+scale = Vector2(1920, 40)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Floor2"]
+scale = Vector2(0.9999998, 1)
+mesh = SubResource("BoxMesh_mf4mk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor2"]
+scale = Vector2(0.99999964, 1)
+shape = SubResource("RectangleShape2D_37kl0")
+
+[node name="Player2" parent="." groups=["Players"] instance=ExtResource("2_sod1i")]
+position = Vector2(342, 887)
+script = ExtResource("3_7ft3n")
+
+[node name="Chain" type="Line2D" parent="."]
+script = ExtResource("4_i1ept")
